@@ -1,0 +1,50 @@
+spring:
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:h2}
+  jpa:
+    open-in-view: false
+    show-sql: false
+    properties:
+      "[hibernate.generate.statistics]": false
+      "[hibernate.connection.provider_disables_autocommit]": true
+    generate-ddl: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+    ignore-migration-patterns: "*:missing"
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+  cache:
+    type: simple
+  datasource:
+    hikari:
+      auto-commit: false
+      connection-timeout: 250
+      max-lifetime: 600000
+      maximum-pool-size: 10
+      minimum-idle: 5
+      pool-name: master
+
+allowed:
+  origin: ${ALLOW_URL:http://localhost:4200}
+
+security:
+  oauth2:
+    client:
+      client-id: ${CLIENT_ID:myclientid}
+      client-secret: ${CLIENT_SECRET:myclientsecret}
+
+jwt:
+  secret: ${JWT_SECRET:}
+  duration: ${JWT_DURATION:8640000}
+
+stripe:
+  key:
+    secret: ${STRIPE_SECRET_KEY:}
+
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: false
